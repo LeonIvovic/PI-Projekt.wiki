@@ -12,7 +12,7 @@ Funkcija SetGravityScale služi kako bi namjestila pomoću parametara utjecaj gr
 
 
 
-```JavaScript
+```cs
 
         if (rb.velocity.y < 0 && moveInput.y < 0)
         {
@@ -52,7 +52,7 @@ Funkcija SetGravityScale služi kako bi namjestila pomoću parametara utjecaj gr
 
 Ovisno o tome koliko se dugo drži tipka za skok igrač će skočiti više ukoliko je zadržana duže te niže ukoliko je tipka prije otpuštena. Takav način omogućuje kod ispod.
 
-```JavaScript
+```cs
 
 
         if (CanJumpCut()) {
