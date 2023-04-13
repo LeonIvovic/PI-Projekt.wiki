@@ -47,22 +47,21 @@ Funkcija SetGravityScale služi kako bi namjestila pomoću parametara utjecaj gr
 
 
 
-Što se tiče brzine kretnje postoje trenutna brzina i maksimalna brzina. Te se zatim u ovisnosti o tome prema gdje se igrač kreće i jeli na tlu ili u zraku postavlja srednja brzina te se dodatno provjerava dali je igrač u fazi skoka ili pada.
-
-Ovisno o tome koliko se dugo drži tipka za skok igrač će skočiti više ukoliko je zadržana duže te niže ukoliko je tipka prije otpuštena. Takav način omogućuje kod ispod.
+Što se tiče brzine kretnje potrebno je definirati maksimalnu brzinu i akceleraciju, kada se igrač kreće u jednom smjeru on će ubrzavati do maksimalne brzine. Kretanje zrakom ima odvojene vrijednosti akceleracije i maksimalne brzine što omogućuje prilagodbu, te veću ili manju kontrolu kretanja u zraku.
+Ovisno o tome koliko se dugo drži tipka za skok igrač će skočiti više ukoliko je zadržana duže, te niže ukoliko je tipka prije otpuštena.
 
 ```cs
 
 
         if (CanJumpCut()) {
-            rb.AddForce(Vector2.down * rb.velocity.y * (1 - 0.5f),ForceMode2D.Impulse);
+            rb.AddForce(Vector2.down * rb.velocity.y * 0.5f, ForceMode2D.Impulse);
             isJumpCut = true;
         }
 
 
 ```
 
-Provjerava se unos te se zatim dodaje vektor sile prema kojemu se mijenja sila pomoću koje igrač skače. Broj 0.5f može se mijenjati te on pokazuje koliko će biti visina osnovnog skoka kada se tipka brži kratak period.
+Kada je tipka za skok otpuštena dodaje se vektor sile prema dolje magnitude pola trenutne vertikalne brzine. 
 
 
 
