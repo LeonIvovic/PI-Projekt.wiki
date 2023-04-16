@@ -63,6 +63,42 @@ Ovisno o tome koliko se dugo drži tipka za skok igrač će skočiti više ukoli
 
 Kada je tipka za skok otpuštena dodaje se vektor sile prema dolje magnitude pola trenutne vertikalne brzine. 
 
+## GameManager
+
+[GameManager](https://github.com/LeonIvovic/PI-Projekt/blob/main/Assets/Scripts/GroundSpawner.cs) se trenutno koristi za resetiranje trenutnog, učitavanje sljedećeg levela, pauziranje i slično.
+
+### Učitavanje sljedećeg levela
+Svaki level u igrici je jedna [scena](https://docs.unity3d.com/Manual/CreatingScenes.html) u Unityu.
+GameManager sadrži metode `RestartLevel()` i `LoadNextLevel()` koje pomoću SceneManagera ponovno učitavaju trenutnu ili sljedeću scenu.
+
+Redoslijed scena je definiran u [Build settings](https://docs.unity3d.com/Manual/BuildSettings.html)
+![Primjer](https://user-images.githubusercontent.com/104684302/232320681-4bfdc594-592c-45a0-8de6-a9ad1f171e31.png)
+
+Kako bi ovo radilo potrebno je sve scene koje ne sadrže level postaviti na početak, zatim scene sa levelima i na kraju neka završna scena sa rezultatom. Ovo trenutno funkcionira, ali u slučaju problema ili potrebe za detaljnijim redoslijedom levela, `LoadNextLevel()` se može promijeniti tako da učitava samo scene sa "Level" u imenu učitavaju. Npr. Level 1, Level 2, Level 2.2 itd.
+
+### Pauziranje
+Metode `Pause()` i `Unpause()` pauziraju i nastavljaju igru, to rade tako da postave `Time.timeScale` na 0 ili 1.
+Timescale kontrolira koliko brzo vrijeme prolazi u odnosu na početno stvarno vrijeme. 
+Kada je postavljeno na 0 vrijeme ne prolazi, a svi dijelovi igrice koji koriste `Time.deltaTime` (direktno ili u pozadini) time su pauzirani.
+Također se postavlja varijabla `isPaused` koja se može kasnije koristiti i aktivira/deaktivira ekran koji prikazuje da je igra pauzirana. 
+
+```
+cs
+
+    public void Pause()
+    {
+        pausedScreen.SetActive(true);
+        Time.timeScale = 0;
+        isPaused = true;
+    }
+
+    public void Unpause()
+    {
+        pausedScreen.SetActive(false);
+        Time.timeScale = 1;
+        isPaused = false;
+    }
+```
 
 
 
