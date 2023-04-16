@@ -82,8 +82,7 @@ Timescale kontrolira koliko brzo vrijeme prolazi u odnosu na početno stvarno vr
 Kada je postavljeno na 0 vrijeme ne prolazi, a svi dijelovi igrice koji koriste `Time.deltaTime` (direktno ili u pozadini) time su pauzirani.
 Također se postavlja varijabla `isPaused` koja se može kasnije koristiti i aktivira/deaktivira ekran koji prikazuje da je igra pauzirana. 
 
-```
-cs
+```cs
 
     public void Pause()
     {
