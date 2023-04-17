@@ -12,6 +12,24 @@ Plavo označene razine su glavne razine koje najčešće ima svaki projekt dok s
 
 ![image](https://user-images.githubusercontent.com/119117651/232487900-d61c2077-d3c0-4be3-9a9a-f8f7dc2dd503.png)
 
+<br>
+
+Pošto slika sadrži puno malih kućica ispod je ljepši i pregledniji prikaz lijeve 3 glavne razine.
+
+### Izgled, animacije i zvuk, teren
+
+![image](https://user-images.githubusercontent.com/119117651/232499804-fa3628e2-0949-4bd7-bf6f-1937a170aeff.png)
+
+<br>
+
+Prikaz desne 3 glavne razine
+
+### Igrivost, neprijatelji i prepreke, izbornik 
+
+![image](https://user-images.githubusercontent.com/119117651/232499555-55c00db8-6ef1-4094-bd24-35ed4bdfd47b.png)
+
+<br>
+
 
 ## PERT Graf
 
