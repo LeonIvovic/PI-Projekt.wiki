@@ -1,4 +1,4 @@
-# GRAFOVI
+
 
 Ova stranica prikazuje grafove potrebne za uspješno planiranje projekta, izračun potrebnog vremena te za detaljnu podjelu projekta na zadatke.
 
