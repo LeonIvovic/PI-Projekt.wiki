@@ -14,8 +14,8 @@ Kako bi kontakt bio registriran, platforma ili objekta treba imati i `Collider 2
 Prema tome, ako je problem na nekoj specifičnoj platformi, moguće je da platformi nedostaje `Box collider 2D` komponenta ili njezin layer nije postavljen na `Ground`.
 Ako je problem na svim platformama, potrebno je pregledati igrača, te jesu li sve potrebne vrijednost definirane u `PlayerMovement` skripti i `PlayerMovementData`. Npr. provjeriti maksimalni mogući skok, postojanje ground check objekta i njegova povezanost sa `PlayerMovement` skriptom, ispravno postavljeni layer u `PlayerMovment` skripti i slično.
 Kada dodamo te promjene igrač bi opet trebao moći skakati. Ukoliko problem nije riješen možda je do implementacije kretanja igrača no za to je vrlo mala šansa ili je možda u pitanju potpuno novi još ne viđeni problem.
-# Neprijatelj se ne miče
-## Opis problema
+## Neprijatelj se ne miče
+### Opis problema
 Problem nastaje prilikom mijenjanja `Position` varijable protivnika u C# skripti dodijeljenoj tom entitetu. Iako se `Position` varijabla zamijeni, odmah nakon toga se resetira na originalnu vrijednost, što daje dojam da se neprijatelj ne miče.
 ## Rješenje
 Problem je u tome što `Animator` prebriše vrijednosti ako ih mijenjamo, te je potrebno napraviti Parent objekt u kojem stavimo `Enemy` objekt, te umjesto `Enemy` objekta mijenjamo poziciju Parent objekta, čime mijenjamo vrijednosti svih njegovih Child objekata, uključujući `Enemy` objekt.
