@@ -18,5 +18,11 @@ Kada dodamo te promjene igrač bi opet trebao moći skakati. Ukoliko problem nij
 ## Neprijatelj se ne miče
 ### Opis problema
 Problem nastaje prilikom mijenjanja `Position` varijable protivnika u C# skripti dodijeljenoj tom entitetu. Iako se `Position` varijabla zamijeni, odmah nakon toga se resetira na originalnu vrijednost, što daje dojam da se neprijatelj ne miče.
-## Rješenje
+### Rješenje
 Problem je u tome što `Animator` prebriše vrijednosti ako ih mijenjamo, te je potrebno napraviti Parent objekt u kojem stavimo `Enemy` objekt, te umjesto `Enemy` objekta mijenjamo poziciju Parent objekta, čime mijenjamo vrijednosti svih njegovih Child objekata, uključujući `Enemy` objekt.
+
+## Projectile objekt previše tlači performanse
+### Opis problema
+`RangedEnemy` objekt puca `Projectile` objekte koji previše tlače performanse igrice. 
+### Rješenje
+Problem nastaje u tome što svaki puta kada `RangedEnemy` puca projektil stvara se novi 'Projectile' objekt. Umjesto toga je implementirano rješenje koje na početku level-a kreira određeni broj `Projectile` objekta, te se oni izmjenjuju ovisno o tome koji je trenutno u upotrebi.
