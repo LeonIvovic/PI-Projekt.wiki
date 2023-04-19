@@ -2,7 +2,7 @@
 
 Podjela zaduženja nakon svakog sastanka te detaljna podjela poslova.
 
-### Prvi sastanak 
+# Prvi sastanak 
 
 **Leon Ivović** - Proučavanje kretnje igrača te implementacija osnovnih kretnji, proučavanje mogućnosti pomicanja kamere i funkcionalnost da kamera prati igrača. Proučavanje generatora levela i stvaranje platformi.
 
@@ -14,7 +14,7 @@ Podjela zaduženja nakon svakog sastanka te detaljna podjela poslova.
 
 **Mateo Acinger** - Osmišljavanje i implementacija statičkih platformi te generatora levela. Igranje sa kretnjama lika te njihovo namještavanje. Testiranje generatora terena za prvi level. 
 
-### Drugi sastanak
+# Drugi sastanak
 
 **Leon Ivović** - Kreiranje sceneManagera i gameManagera te osnovne funkcionalnosti menija i ponovno učitavanje scene na kraju levela te prilikom smrti igrača.
 
