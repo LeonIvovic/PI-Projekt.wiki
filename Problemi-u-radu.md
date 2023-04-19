@@ -26,3 +26,10 @@ Problem je u tome što `Animator` prebriše vrijednosti ako ih mijenjamo, te je 
 `RangedEnemy` objekt puca `Projectile` objekte koji previše tlače performanse igrice. 
 ### Rješenje
 Problem nastaje u tome što svaki puta kada `RangedEnemy` puca projektil stvara se novi 'Projectile' objekt. Umjesto toga je implementirano rješenje koje na početku level-a kreira određeni broj `Projectile` objekta, te se oni izmjenjuju ovisno o tome koji je trenutno u upotrebi.
+
+## Dizajn paketi nisu prikladni za projekt
+### Opis problema
+Asset paketi koji su **besplatno** dostupni na Unity asset storefrontu nisu zadovoljavajući prikaz planiranog dizajna.
+### Rješenje
+Potrebno je ručno stvaranje placeholder grafičkih asseta koji iako slabiji u kvaliteti su točniji prikaz ideje kako bi igrica trebala izgledati
+Ovo se ostvaruje ručnim stvaranjem spriteova preko alata poput GIMP-a ili korištenje besplatnih nekomercijalnih asseta preuzetih online te preuređivanje istih.
