@@ -1,7 +1,8 @@
 # Dokumentacija projekta
 
-* Podjela zaduženja
-* Zahtjevi projekta
-* Kompleksniji dijelovi koda
-* Problemi u radu
-* Razrješenje problema
+- [Instalacija i osnovne informacije](https://github.com/LeonIvovic/PI-Projekt#readme)
+- [Grafovi](https://github.com/LeonIvovic/PI-Projekt/wiki/Grafovi)
+- [Kompleksniji dijelovi koda](https://github.com/LeonIvovic/PI-Projekt/wiki/Kompleksniji-dijelovi-koda)
+- [Problemi u radu](https://github.com/LeonIvovic/PI-Projekt/wiki/Problemi-u-radu)
+- [Podjela zaduženja](https://github.com/LeonIvovic/PI-Projekt/wiki/Zadu%C5%BEenja)
+- [Zahtjevi projekta](https://github.com/LeonIvovic/PI-Projekt/wiki/Zahtjevi-projekta)
