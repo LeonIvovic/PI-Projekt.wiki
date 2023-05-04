@@ -33,3 +33,9 @@ Asset paketi koji su **besplatno** dostupni na Unity asset storefrontu nisu zado
 ### Rješenje
 Potrebno je ručno stvaranje placeholder grafičkih asseta koji iako slabiji u kvaliteti su točniji prikaz ideje kako bi igrica trebala izgledati
 Ovo se ostvaruje ručnim stvaranjem spriteova preko alata poput GIMP-a ili korištenje besplatnih nekomercijalnih asseta preuzetih online te preuređivanje istih.
+
+## Prefab unutar prefaba
+### Opis problema
+Ukoliko se napravi prefab nekog objekta i unutra se doda novi prefab objekt kao child doći će do problema sa skaliranjem. Nije moguće dodati dva prefaba unutar jednog bez da jedan nije parent a drugi child. Na taj način će uvijek doći do problema sa skaliranjem te će jedan objekt biti puno veći od drugog.
+### Rješenje
+Kreirati prazan objekt bez sprite render komponente te bez obilježja te u njega dodati ova željena prefaba kao childove. Na taj način su oboje childovi tog praznog objekta koji ne stvara problem jer praktički nepostoji. Ovako se vrlo jednostavno može izbjeći problem skaliranja.
