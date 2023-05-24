@@ -1,6 +1,7 @@
 # Dokumentacija projekta
 
 - [Instalacija i osnovne informacije](https://github.com/LeonIvovic/PI-Projekt#readme)
+- [Arhitektura](https://github.com/LeonIvovic/PI-Projekt/wiki/Arhitektura)
 - [Grafovi](https://github.com/LeonIvovic/PI-Projekt/wiki/Grafovi)
 - [Kompleksniji dijelovi koda](https://github.com/LeonIvovic/PI-Projekt/wiki/Kompleksniji-dijelovi-koda)
 - [Problemi u radu](https://github.com/LeonIvovic/PI-Projekt/wiki/Problemi-u-radu)
