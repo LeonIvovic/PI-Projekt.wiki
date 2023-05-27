@@ -39,3 +39,9 @@ Ovo se ostvaruje ručnim stvaranjem spriteova preko alata poput GIMP-a ili kori�
 Ukoliko se napravi prefab nekog objekta i unutra se doda novi prefab objekt kao child doći će do problema sa skaliranjem. Nije moguće dodati dva prefaba unutar jednog bez da jedan nije parent a drugi child. Na taj način će uvijek doći do problema sa skaliranjem te će jedan objekt biti puno veći od drugog.
 ### Rješenje
 Kreirati prazan objekt bez sprite render komponente te bez obilježja te u njega dodati oba željena prefaba kao childove. Na taj način su oboje childovi tog praznog objekta koji ne stvara problem jer praktički nepostoji. Ovako se vrlo jednostavno može izbjeći problem skaliranja.
+
+## Neprijatelji detektiraju igrača samo kada se kreće
+### Opis problema
+Neprijatelj će samo udariti detektirati i udariti igrača ako se miče, ako igrač ostane statičan neprijatelj ga ne detektira.
+### Rješenje
+Problem nastaje zbog toga što 'BoxCollider' neprijatelja detektira druge elemente s kojima dolazi u kontakt. Prvi element je sam neprijatelj, a to rješavamo tako da Collider polje pomaknemo da ne dira neprijateljev 'BoxCollider'. Drugi element s kojim je u kontaktu je 'Polligon Collider 2D' od objekta 'CM boundaries', a to rješavamo tako da ga onemogućimo, što ne utječe na funkcionalnost igrice.
