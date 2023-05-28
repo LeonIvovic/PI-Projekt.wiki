@@ -180,6 +180,7 @@ Nakon dodavanja novih zadataka napravljen je novi ažurirani PERT graf sa tablic
 ### PERT graf ovisnosti
 
 <br>
+
 ![image](https://github.com/LeonIvovic/PI-Projekt/assets/119117651/f20b3b01-93c4-4024-aaa0-9733e68ee6d4)
 
 <br>
