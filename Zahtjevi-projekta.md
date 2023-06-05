@@ -25,3 +25,7 @@ Kada su kreirani svi leveli potrebno je testirati te podesiti sve prepreke i nep
 ## Plan projekta u budućnosti
 
 U budućnosti prvo bi se trebalo posvetiti dodavanju kompleksnije grafike te detalja. Osim toga trebalo bi dodati nekakve efekte ukoliko igrača pogodi prepreka ili neprijatelj te općenito zvukove za sve neprijatelje i igrača. Može se okrenuti prema kreiranju novih levela sa kompleksnijim neprijateljima te preprekama ili promjeniti malo dinamiku same igrice. Ukoliko bi se mijenjala dinamika igrice mogao bi se implementirati nekakav Boss level di je cilj pobjediti protivnika koji je nadmoćan. Osim toga mogao bi se dodati i svojevrsni dućan te dodati određene moći samom igraču.
+
+## Održavanje projekta
+
+Održavanje projekta ne bi trebalo biti pretjerano teško s obzirom da je igrica više manje statička uz malo dinamičkih dijelova. Što se više igrica igra moguće je da će se pronaći nekakvi bug-ovi koji nisu predviđeni pa bi se njih trebalo rješavati. Općenito igrica zahtjeva malo detaljnijeg testiranja uz koje bi se održavanje svelo na jednostavan zadatak. 
