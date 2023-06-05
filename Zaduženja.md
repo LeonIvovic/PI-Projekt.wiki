@@ -25,3 +25,15 @@ Podjela zaduženja nakon svakog sastanka te detaljna podjela poslova.
 **Teo Verbanac** - Kreiranje i implementacija letećeg protivnika te staičkih prepreka i neprijatelja. 
 
 **Mateo Acinger** - Završetak levela 1 i 2 sa stajališta terena, te leveli moraju biti igrivi. Testiranje i podešavanje levela te ideja za daljni level.
+
+## Treći sastanak
+
+**Leon Ivović** - Stvaranje checkpoint-a u igri, kreiranje i implementacija leaderboard-a te kreiranje Build sistema da se igrica može pokrenuti na web-u.
+
+**Ivan Mikec** - Dodavanje stvorenih neprijatelje u nove levele na za to napravljena mjesta te stvaranje animacija.
+
+**Matko Radojčić** - Kreiranje spriteova i dizajna za novonastale levele i za novokreirane prepreke.
+
+**Teo Verbanac** - Dodavanje letećeg neprijatelja u novonastale levele. Dodavanje zvučnih efekata.
+
+**Mateo Acinger** - Kreiranje 3 i 4 levela. Kreiranje raznih prepreka te njihova implementacija. Stvaranje prostora za neprijatelje te podešavanje svih elemenata da su leveli igrivi i da se mogu preći.
