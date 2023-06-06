@@ -99,6 +99,120 @@ Također se postavlja varijabla `isPaused` koja se može kasnije koristiti i akt
     }
 ```
 
+## Enemy patrol skripta
+
+Skripta EnemyPatrol odgovorna je za implementaciju patrolnog ponašanja neprijatelja. Ova skripta omogućuje neprijateljima da se kreću naprijed-natrag između definiranih patrolnih točaka, stvarajući dinamično i zanimljivo igranje. Skripta koristi dvije reference transformacije, "leftEdge" i "rightEdge," koje definiraju granice patrole za neprijatelja. Ove točke ograničavaju kretanje neprijatelja, sprječavajući ih da odlutaju izvan navedenog područja.
+```cs
+   [Header ("Patrol Points")]
+    [SerializeField] private Transform leftEdge;
+    [SerializeField] private Transform rightEdge;
+```
+Referenca "enemy" transformacije koristi se za pristup neprijateljskom GameObjectu za primjenu promjena kretanja i animacije.
+```cs
+    [Header("Enemy")]
+    [SerializeField] private Transform enemy;
+   
+```
+Skripta uključuje parametar "speed", koji određuje brzinu kojom se neprijatelj kreće između patrolnih točaka. Podešavanjem ovog parametra možemo kontrolirati brzinu kretanja neprijatelja kako bi postigli željenu ravnotežu igranja.
+
+```cs
+   [Header("Movement parameters")]
+    [SerializeField] private float speed;
+   
+```
+
+Awake():
+   - Dodjeljuje početnu ljestvicu neprijatelja varijabli "initScale", dopuštajući pravilne promjene smjera.
+
+
+```cs
+ private void Awake()
+    {
+        initScale = enemy.localScale;
+        
+    }
+   
+```
+
+Update():
+   - Provjerava trenutni smjer neprijatelja.
+   - Ako se neprijatelj kreće lijevo i nije stigao do lijevog ruba patrole, nastavlja kretanje lijevo.
+   - Ako se neprijatelj kreće lijevo i dostigao je lijevi rub patrole, aktivira promjenu smjera.
+   - Ako se neprijatelj kreće udesno i nije dosegao desni rub patrole, nastavlja kretanje udesno.
+   - Ako se neprijatelj kreće desno i dostigao je desni rub patrole, aktivira promjenu smjera.
+
+
+```cs
+  private void Update()
+    {
+        if (movingLeft)
+        {
+            if (enemy.position.x >= leftEdge.position.x)
+            MoveInDirection(-1);
+            else
+            {
+                DirectionChange();
+            }
+        }
+
+        else
+        {
+            if (enemy.position.x <= rightEdge.position.x)
+            MoveInDirection(1);
+            else
+            {
+                DirectionChange();
+            }
+        }
+
+    }
+```
+
+DirectionChange():
+   - Postavlja boolean parametar "movement" u animatoru na false, pokazujući da je neprijatelj u stanju mirovanja.
+   - Povećava idleTimer za praćenje trajanja stanja mirovanja.
+   - Ako idleTimer premaši idleDuration, pokreće promjenu smjera prebacivanjem booleove vrijednosti "movingLeft".
+
+
+```cs
+  private void DirectionChange()
+    {
+        anim.SetBool("movement", false);
+
+        idleTimer += Time.deltaTime; 
+
+        if (idleTimer > idleDuration)
+        {
+            movingLeft = !movingLeft;
+        }
+      
+    }
+```
+
+MoveInDirection(int _direction):
+   - resetira idleTimer.
+   - Postavlja boolean parametar "movement" u animatoru na true, pokazujući da je neprijatelj u stanju kretanja.
+   - Podešava enemy local scale kako bi okrenuo u smjer kretanja na temelju parametra _direction.
+   - Pomiče neprijatelja vodoravno koristeći Time.deltaTime, _direction i definiranu brzinu.
+
+
+```cs
+     private void MoveInDirection(int _direction)
+    {
+        idleTimer = 0;
+        anim.SetBool("movement", true);
+        //Debug.Log("prije " + enemy.localScale.x);
+        //make enemy face right direction
+        enemy.localScale = new Vector3(Mathf.Abs(enemy.localScale.x) * _direction, initScale.y, initScale.z);
+
+        //Debug.Log("poslije " + enemy.localScale.x);
+        //move enemy
+        enemy.position = new Vector3(enemy.position.x + Time.deltaTime * _direction*speed
+            , enemy.position.y, enemy.position.z); 
+
+
+    }
+```
 ## Melee enemy skripta
 
 Skripta MeleeEnemy bitna je komponenta ove Unity igre. Ova skripta definira ponašanje neprijatelja, dopuštajući mu da otkrije i napadne lik igrača kada dođe unutar određenog dometa. Skripta koristi različite parametre, reference i metode kako bi omogućila željeno ponašanje neprijatelja.
@@ -232,5 +346,4 @@ Nanosi štetu igraču ako je u dometu napada neprijatelja.
 
     }
 ```
-
 
