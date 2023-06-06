@@ -99,5 +99,138 @@ Također se postavlja varijabla `isPaused` koja se može kasnije koristiti i akt
     }
 ```
 
+## Melee enemy skripta
+
+Skripta MeleeEnemy bitna je komponenta ove Unity igre. Ova skripta definira ponašanje neprijatelja, dopuštajući mu da otkrije i napadne lik igrača kada dođe unutar određenog dometa. Skripta koristi različite parametre, reference i metode kako bi omogućila željeno ponašanje neprijatelja.
+
+Parametri napada:
+attackCooldown: Vrijeme trajanja koje mora proći između uzastopnih napada neprijatelja.
+range: Udaljenost na kojoj neprijatelj može otkriti lik igrača i započeti napad.
+damage: Količina štete nanesene liku igrača kada je uspješno pogođen neprijateljskim napadom.
+```cs
+
+    [Header("Attack Parameters")]
+    [SerializeField] private float attackCooldown;
+    [SerializeField] private float range;
+    [SerializeField] private int damage;
+```
+Parametri sudara:
+
+colliderDistance: množitelj koji određuje udaljenost između neprijatelja i ishodišta sudara.
+boxCollider: komponenta BoxCollider2D spojena na neprijatelja, koja se koristi za otkrivanje sudara.
+```cs
+ [Header("Collider Parameters")]
+    [SerializeField] private float colliderDistance;
+    [SerializeField] private BoxCollider2D boxCollider;
+   
+```
+
+Awake():
+Dohvaća nadređenu komponentu transformacije i dodjeljuje je referenci "odparents".
+Dohvaća komponentu Animatora i dodjeljuje je referenci "anim".
+Dohvaća komponentu EnemyPatrol iz nadređenog objekta i dodjeljuje je referenci "enemyPatrol".
+
+```cs
+   private void Awake()
+    {
+
+        odparents = transform.parent.GetComponent<Transform>();
+        anim = GetComponent<Animator>();
+        enemyPatrol = GetComponentInParent<EnemyPatrol>();
+        
+    }
+   
+```
+
+Update():
+
+Ažurira vrijednost cooldownTimera na temelju proteklog vremena.
+Provjerava je li lik igrača u dometu.
+Ako CooldownTimer premaši AttackCooldown vrijednost, pokreće animaciju napada i resetira CooldownTimer.
+Ako komponenta enemyPatrol postoji, omogućuje je ili onemogućuje je na temelju prisutnosti igrača.
+
+```cs
+  private void Update()
+    {
+        cooldownTimer += Time.deltaTime;
+        if (PlayerInSight())
+        {
+            
+            if (cooldownTimer >= attackCooldown)
+            {
+                print("true");
+                cooldownTimer = 0;
+                anim.SetTrigger("meleeatck");
+                
+            }
+
+        }
+
+        if (enemyPatrol != null)
+        {
+            enemyPatrol.enabled = !PlayerInSight();
+        }
+
+
+    }
+   
+```
+
+PlayerInSight():
+
+Izvodi BoxCast u određenom smjeru i rasponu kako bi otkrio igrača.
+Ako je lik igrača otkriven unutar navedenog raspona, dodjeljuje komponentu PlayerController referenci "player" i vraća vrijednost true.
+U suprotnom, vraća false.
+
+```cs
+  private bool PlayerInSight()
+    {
+        RaycastHit2D hit = Physics2D.BoxCast(boxCollider.bounds.center + transform.right * range * odparents.localScale.x *colliderDistance,new Vector3(boxCollider.bounds.size.x * range, boxCollider.bounds.size.y, boxCollider.bounds.size.z
+           ) ,0,Vector2.left, 0);
+        if (hit.transform!= null)
+        {
+           
+        }
+        
+        if (hit.transform != null && hit.transform.CompareTag("Player"))
+        {
+            player = hit.transform.GetComponent<PlayerController>();
+            return true;
+        }
+
+        return false;
+    }
+```
+
+OnDrawGizmos():
+
+Vizualizira domet neprijateljskog napada u Unity Editoru pomoću Gizmosa.
+Crta kocku koja predstavlja domet napada oko neprijatelja koristeći navedene parametre.
+
+```cs
+ private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube (boxCollider.bounds.center + transform.right*range * odparents.localScale.x * colliderDistance, new Vector3(boxCollider.bounds.size.x * range, boxCollider.bounds.size.y, boxCollider.bounds.size.z
+           ));
+    }
+```
+
+DamagePlayer():
+
+
+Nanosi štetu igraču ako je u dometu napada neprijatelja.
+
+
+```cs
+  private void DamagePlayer()
+    {
+        if (PlayerInSight())
+        {
+            player.TakeDamage(damage);
+        }
+
+    }
+```
 
 
