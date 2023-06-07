@@ -22,6 +22,6 @@ Na ovoj slici možemo vidjeti što najviše zauzima vremena što se tiče samog 
 
 ### Ostalo
 
-Unity profiler nudi još puno ostalih mogućnosti kao što su to performanse tijekom komunikacije sa serverom i preko interneta. Korištenje fizike, zvuka, animacija i videa te svakakve ostale mogućnosti. Ovaj alat vrlo je koristan pri složenijim projektima di se koristi puno resursa te je potrebno optimizirati gotovo svaki dio koda. Za naše potrebne postojeće skripte su vrlo pristojnih performansi.
+Unity profiler nudi još puno ostalih mogućnosti kao što su to performanse tijekom komunikacije sa serverom i preko interneta. Korištenje fizike, zvuka, animacija i videa te svakakve ostale mogućnosti. Ovaj alat vrlo je koristan pri složenijim projektima gdje se koristi puno resursa te je potrebno optimizirati gotovo svaki dio koda. Za naše potrebne postojeće skripte su vrlo pristojnih performansi.
 
 
